@@ -1,0 +1,181 @@
+%-------------------------
+% Rover Resume - Fancy Template
+% Link: https://github.com/subidit/rover-resume
+%------------------------
+
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inter} % https://tug.org/FontCatalogue/
+\renewcommand*\familydefault{\sfdefault}
+
+\usepackage{geometry}
+\geometry{
+a4paper,
+top=1.2cm,
+bottom=1.8cm,
+left=1.2cm,
+right=1.2cm
+}
+
+\usepackage{accsupp}
+\NewDocumentCommand{\faAlt}{o m}{\BeginAccSupp{ActualText=\IfValueTF{#1}{#1}{#2}}\faIcon{#2}\EndAccSupp{}}
+
+\setcounter{secnumdepth}{0} % remove section numbering
+\pdfgentounicode=1 % make ATS friendly
+
+% \usepackage[dvipsnames, svgnames, x11names]{xcolor}
+\usepackage[dvipsnames]{xcolor} % xcolor.pdf Sec.4 Colors by Name
+\colorlet{icnclr}{gray}
+% \colorlet [⟨type⟩]{⟨name⟩}[⟨num model⟩]{⟨color ⟩}
+% \definecolor[⟨type⟩]{⟨name⟩}{⟨model-list⟩}{⟨spec-list⟩}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+    noitemsep,
+    left=0pt..1.5em
+}
+\setlist[description]{itemsep=0pt}
+\setlist[enumerate]{align=left}
+
+\usepackage[none]{hyphenat}
+
+\newif\ifRemVS % just define RemVS variable for pandoc
+\RemVStrue
+
+\usepackage{titlesec}
+% \titlespacing{command}{left spacing}{before spacing}{after spacing}[right]
+% \titlespacing{\section}{0pt}{*3}{*1}
+\titlespacing{\subsection}{0pt}{*0}{*0}
+\titlespacing{\subsubsection}{0pt}{*0}{3pt}
+% \titleformat{<command>}[<shape>]{<format>}{<label>}{<sec>}{<before-code>}[<after-code>]  
+\titleformat{\section}{\color{Blue}\normalfont\fontseries{black}\selectfont\uppercase}{}{}{\ruleafter}[\global\RemVStrue]
+\titleformat{\subsection}{\normalfont\fontseries{semibold}\selectfont}{}{}{\rvs}
+\titleformat{\subsubsection}{\normalfont\fontseries{medium}\selectfont}{}{}{}
+
+\usepackage{xhfill}
+\newcommand\ruleafter[1]{#1~\xrfill[.5ex]{1pt}[gray]} % add rule after title in .5 x-height 
+
+\newif\ifRemVS % remove vspace between \section & \subsection
+\newcommand{\rvs}{
+    \ifRemVS
+        \vspace{-1.5ex}
+    \fi
+    \global\RemVSfalse
+}
+
+
+\usepackage{fontawesome5}
+
+\usepackage[bookmarks=false]{hyperref} % [imp!]
+\hypersetup{ % https://en.wikibooks.org/wiki/LaTeX/Hyperlinks
+    colorlinks=true,
+    urlcolor=Blue,
+    pdftitle={Resume},
+}
+
+\usepackage[page]{totalcount}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+
+\begin{document}
+
+%== HEADER ==%
+%\begin{center}
+    \hspace{-1cm}
+    {\fontsize{16}{16}\selectfont\interheavy ALAN PEIXINHO} \enspace
+    \scriptsize{\color{icnclr}\faAlt[email]{envelope}} \href{mailto:alanpeixinho81@gmail.com}{alanpeixinho81@gmail.com} $|$
+    {\color{icnclr}\faAlt[phone]{mobile-alt}} \href{tel:+5514981173144}{+55 14 981173144} $|$
+    {\color{icnclr}\faAlt{linkedin}} \href{https://www.linkedin.com/in/alanpeixinho}{linkedin.com/in/alanpeixinho} $|$
+    {\color{icnclr}\faAlt{github}} \href{https://www.linkedin.com/in/alanpeixinho}{linkedin.com/in/alanpeixinho}
+
+%\end{center}
+
+\section{Professional Summary}
+Software Engineer with 10+ years of experience in scientific computing and high-performance software development. Proven expertise in building and optimizing imaging libraries, 3D visualization tools, and backend systems using Python, C++, and CUDA. Strong background in designing reliable, scalable solutions for data-intensive environments, collaborating closely with research and engineering teams.
+
+\section{Work Experience}
+%===================
+\subsection{CNPEM \hfill October 2023 -- Present}
+\subsubsection{Software Engineer Specialist \hfill  Campinas, São Paulo - Brazil}
+\begin{itemize}[rightmargin=2cm]
+    \item Improved and maintained high-performance imaging libraries (Ptychography and Tomography) using Python, CUDA/C++, ensuring scalability and reliability for large-volume data processing.
+    \item Collaborated with cross-functional teams to ensure code maintainability, performance optimization, and seamless integration into existing research workflows.
+    \item Extended and maintained a real-time 3D rendering library (Python/C++ with NVIDIA Index and RDMA), enabling responsive visualization of massive datasets.
+\end{itemize}
+
+\subsection{Lumentum \hfill Campinas, São Paulo - Brazil}
+\subsubsection{Software Engineer \hfill April 2023 - October 2023}
+\begin{itemize}[rightmargin=2cm]
+    \item Maintained and enhanced a control system for high-speed, high-resolution synchrotron detectors at Lumentum (Pitec), ensuring operational reliability and performance in a RDMA based CUDA/C++ backend.
+    \item Collaborated with hardware and software engineering teams to support ongoing system evolution and integration with new detector technologies.
+\end{itemize}
+
+\subsection{Encora \hfill Campinas, São Paulo - Brazil}
+\subsubsection{Software Engineer \hfill May 2022 - April 2023}
+\begin{itemize}[rightmargin=2cm]
+    \item Developed backend and frontend plugins for a self-hosted orchestration platform used by a major telecom client, enabling modular extension and improved automation capabilities.
+    \item Implemented backend services in Python and frontend components in JavaScript/React, ensuring performance, usability, and maintainability.
+\end{itemize}
+
+\subsection{CNPEM \hfill Campinas, São Paulo - Brazil}
+\subsubsection{Machine Learning Specialist \hfill June 2019 - April 2022}
+\begin{itemize}[rightmargin=2cm]
+    \item Developed and maintained a high-performance image processing library using CUDA/C++ with Python bindings (ctypes/Cython), supporting beamline image analysis workflows.
+    \item Implemented Gitlab CI pipelines to streamline feature delivery, ensure code consistency, and support reproducible deployments.
+    \item Collaborated closely with scientists and end users to align development with practical research needs in synchrotron facilities.
+\end{itemize}
+
+\subsection{Klink \hfill Campinas, São Paulo - Brazil}
+\subsubsection{Software Engineer \hfill December 2017 - June 2019}
+\begin{itemize}[rightmargin=2cm]
+    \item Development and support of a Kotlin based chatbot.
+    \item Deﬁnition and implementation of a Groovy based DSL to speedup and simplify creation of business rules on chatbots.
+\end{itemize}
+
+\subsection{Mnix \hfill Bauru, São Paulo - Brazil}
+\subsubsection{Android Developer \hfill January 2013 - December 2013}
+\begin{itemize}[rightmargin=2cm]
+    \item Development of multiplatform Xamarin mobile apps (Android/iOS).
+\end{itemize}
+
+\section{Education}
+%==============
+\subsection{UNICAMP - Universidade Estadual de Campinas \hfill Campinas, São Paulo - Brazil}
+\subsubsection{M.Sc. in Computer Science \hfill May 2017}
+\begin{itemize}[rightmargin=2cm]
+    \item Thesis on "Learning Image Features by Convolutional Networks under Supervised Data Constraint".
+\end{itemize}
+
+\subsection{Graduation College \hfill Bauru, São Paulo - Brazil}
+\subsubsection{Bachelor's Degree in Computer Science \hfill November 2012}
+\begin{itemize}[rightmargin=2cm]
+    \item Undergraduate thesis on "AndroidEye: Face Recognition System for Mobile Devices to Help Vision Impaired People".
+\end{itemize}
+
+\section{Skills}
+%===============
+\begin{description}
+    \item[Languages:] \texttt{C, C++, Python, Javascript, Kotlin, Java, C\#}
+    \item[Frameworks \& Libraries:] \texttt{CUDA, Rapids, TensorRT, Cupy, React, Cython, Ctypes, FastAPI, Flask, Sanic, Numpy, Scikit-Learn, Scikit-Image, OpenCV, Qt, TensorFlow, Pytest, Xamarin, Jest, SpringBoot, Docker, Singularity}
+    \item[Tools \& Platforms:] \texttt{SVN, Git, Vim, Linux, Android}
+    \item[Development Practices:] \texttt{Agile collaboration, CI/CD pipelines, Unit and integration testing, Performance tuning}
+    \item[Scientific:] \texttt{Machine Learning, Deep learning, Imaging, Image Processing, Image Analysis, Computer Vision, High Performance Computing}
+    \item [Hobby Languages:] \texttt{Rust, Chapel, Ruby}
+\end{description}
+
+\section{Language}
+\begin{description}
+    \item[Portuguese:] Native
+    \item[English:] Advanced
+\end{description}
+
+\section{Journal Articles}
+\begin{itemize}
+    \item Pinto, A., Borin, G., Carlos, B., Bernardi, M. L., Sarmento, M. F., Peixinho, A. Z., . . . Miqueles, E. X. (2022). Annotat3d: A modern web application for interactive segmentation of volumetric images at sirius/lnls. Synchrotron Radiation News, 35(4), 36–43.
+    \item Santos, B. M., Soares, F. A., Rosa, S. L., Gomes, D. d. C. F., Oliveira, B. C. M., Peixinho, A. Z., . . . Gomes, J. F. (2019). Tf-test quantified: A new technique for diagnosis of schistosoma mansoni eggs. Tropical Medicine \& International Health, 24(5), 586–595.
+\end{itemize}
+
+\end{document}
